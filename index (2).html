@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>✝️ QUIZ BÍBLICO - EDIÇÃO SUPREMA</title>
+  <style>
+    /* ========== FONTES & RESET ========== */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Quicksand:wght@300;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #1e2b2c, #0b1219);
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Quicksand', sans-serif;
+      padding: 16px;
+      position: relative;
+      color: #f0ebdd;
+    }
+
+    /* Efeito de vitral no fundo */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 90% 70%, rgba(139, 0, 0, 0.12) 0%, transparent 40%),
+        repeating-linear-gradient(45deg, rgba(255,215,0,0.02) 0px, rgba(255,215,0,0.02) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .main-wrapper {
+      position: relative;
+      z-index: 5;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    /* ========== CONTAINER PRINCIPAL ========== */
+    .sacred-container {
+      background: rgba(10, 18, 22, 0.8);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(212, 175, 55, 0.4);
+      border-radius: 48px 48px 32px 32px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.7), 0 0 0 1px #b8860b inset, 0 0 30px #daa52030;
+      padding: 24px 20px 30px;
+      transition: all 0.3s;
+    }
+
+    /* Cabeçalho */
+    .header-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #b49450;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #f3e5ab, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px #00000060;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lives-box {
+      display: flex;
+      gap: 8px;
+      background: #1e2f2c;
+      padding: 8px 16px;
+      border-radius: 40px;
+      border: 1px solid #b8860b;
+      box-shadow: inset 0 2px 5px #00000080;
+    }
+
+    .heart {
+      color: #ff4d6d;
+      font-size: 1.8rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px #ff1e4b);
+    }
+
+    /* Barra de progresso */
+    .progress-area {
+      margin: 10px 0 20px;
+    }
+
+    .progress-bar-container {
+      height: 12px;
+      background: #1c2a29;
+      border-radius: 20px;
+      box-shadow: inset 0 2px 6px black;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b8860b, #f1c40f, #daa520);
+      border-radius: 20px;
+      box-shadow: 0 0 15px #ffd966;
+      transition: width 0.4s ease;
+    }
+
+    .timer-display {
+      display: flex;
+      justify-content: flex-end;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #f3d37c;
+    }
+
+    /* Pergunta */
+    .question-box {
+      background: rgba(0,0,0,0.25);
+      border-radius: 40px;
+      padding: 25px 18px;
+      margin: 15px 0 25px;
+      border-left: 8px solid #daa520;
+      box-shadow: inset 0 0 15px #00000050, 0 6px 0 #0d1a16;
+    }
+
+    #question {
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      color: #f7efd6;
+      text-shadow: 0 4px 8px black;
+      font-family: 'Cinzel', serif;
+      word-break: break-word;
+    }
+
+    .difficulty-badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: #2d4e3e;
+      padding: 5px 15px;
+      border-radius: 30px;
+      color: #e6d5a8;
+    }
+
+    /* Grid de respostas */
+    .answers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 15px 0 20px;
+    }
+
+    .answer-card {
+      background: #1b2c2a;
+      border: 2px solid #b49450;
+      border-radius: 30px;
+      padding: 18px 8px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f0e5cf;
+      box-shadow: 0 7px 0 #0c1917, 0 2px 10px black;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+    }
+
+    .answer-card:hover:not(.disabled-card) {
+      transform: scale(1.02);
+      background: #2f5146;
+      border-color: #e6b422;
+      box-shadow: 0 9px 0 #0c1917, 0 0 15px #daa520;
+    }
+
+    .answer-card.correct-highlight {
+      background: #1f6d4a;
+      border-color: #a5d6a5;
+      box-shadow: 0 0 20px #2ecc71, 0 5px 0 #0f3d2b;
+    }
+
+    .answer-card.wrong-highlight {
+      background: #8b2a2a;
+      border-color: #e0a0a0;
+      box-shadow: 0 0 15px #e74c3c;
+      opacity: 0.9;
+    }
+
+    .disabled-card {
+      opacity: 0.7;
+      cursor: not-allowed;
+      box-shadow: 0 4px 0 #0c1917;
+      transform: translateY(3px);
+    }
+
+    /* Painel de ações */
+    .action-panel {
+      display: flex;
+      gap: 12px;
+      margin: 20px 0 5px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn, .secondary-btn {
+      flex: 1;
+      padding: 16px 10px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      border: none;
+      box-shadow: 0 8px 0 #0a1a16, 0 4px 10px black;
+      cursor: pointer;
+      transition: 0.1s;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(145deg, #daa520, #b8860b);
+      color: #0e1e1a;
+      border-bottom: 3px solid #6b4e0a;
+    }
+
+    .secondary-btn {
+      background: #2e4c5e;
+      color: #f0e1b9;
+      border-bottom: 3px solid #152d34;
+    }
+
+    .primary-btn:active, .secondary-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #0a1a16;
+    }
+
+    .primary-btn:disabled, .secondary-btn:disabled {
+      opacity: 0.5;
+      transform: none;
+      pointer-events: none;
+    }
+
+    #hintBtn {
+      background: #5f4b2e;
+    }
+
+    /* Pontuação */
+    .score-area {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-size: 1.3rem;
+      background: #0e1e1d80;
+      padding: 10px 20px;
+      border-radius: 40px;
+      backdrop-filter: blur(5px);
+      border: 1px solid #b49450;
+    }
+
+    #recordDisplay {
+      color: #ffd966;
+    }
+
+    /* Mensagens */
+    .feedback-message {
+      min-height: 40px;
+      margin-top: 10px;
+      font-style: italic;
+      color: #dfc27b;
+      text-align: center;
+    }
+
+    /* Tela inicial / resultado */
+    .splash-screen {
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    .verse-of-day {
+      background: #162b28;
+      padding: 20px;
+      border-radius: 30px;
+      margin: 25px 0;
+      border: 1px solid #daa520;
+      font-size: 1.2rem;
+    }
+
+    .big-score {
+      font-size: 5rem;
+      font-family: 'Cinzel', serif;
+      color: #f3d37c;
+      text-shadow: 0 5px 0 #5c3e0b;
+    }
+
+    /* Efeitos */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+    }
+
+    @keyframes floatGlow {
+      0% { opacity: 0.2; transform: translateY(0); }
+      50% { opacity: 0.6; transform: translateY(-5px); }
+      100% { opacity: 0.2; transform: translateY(0); }
+    }
+
+    /* Responsivo */
+    @media (max-width: 480px) {
+      .sacred-container { padding: 18px 12px; }
+      h1 { font-size: 1.5rem; }
+      #question { font-size: 1.5rem; }
+      .answers-grid { grid-template-columns: 1fr; }
+      .action-panel { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-wrapper">
+  <div class="sacred-container" id="gameContainer">
+    <!-- Conteúdo dinâmico será injetado aqui -->
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- BANCO DE PERGUNTAS EXPANDIDO (25) ----------
+    const QUESTIONS = [
+      // FÁCEIS (0-8) pontos base 10
+      { q: "Quem construiu a arca?", opts: ["Moisés", "Noé", "Abraão", "Davi"], ans: 1, diff: 1, ref: "Gn 6:14", points: 10 },
+      { q: "Quantos dias e noites durou o dilúvio?", opts: ["7", "40", "150", "12"], ans: 1, diff: 1, ref: "Gn 7:12", points: 10 },
+      { q: "Quem derrotou Golias?", opts: ["Saul", "Davi", "Sansão", "Josué"], ans: 1, diff: 1, ref: "1Sm 17", points: 10 },
+      { q: "Quem foi lançado na cova dos leões?", opts: ["Daniel", "Elias", "Jeremias", "Pedro"], ans: 0, diff: 1, ref: "Dn 6", points: 10 },
+      { q: "Primeiro milagre de Jesus?", opts: ["Cura do cego", "Multiplicação", "Água em vinho", "Ressurreição"], ans: 2, diff: 1, ref: "Jo 2", points: 10 },
+      { q: "Quem foi engolido por um grande peixe?", opts: ["Jonas", "José", "João", "Paulo"], ans: 0, diff: 1, ref: "Jn 1", points: 10 },
+      { q: "Quantos discípulos Jesus escolheu?", opts: ["7", "10", "12", "14"], ans: 2, diff: 1, ref: "Lc 6", points: 10 },
+      { q: "Onde Jesus nasceu?", opts: ["Nazaré", "Jerusalém", "Belém", "Galiléia"], ans: 2, diff: 1, ref: "Mt 2", points: 10 },
+      { q: "Quem escreveu a maior parte dos Salmos?", opts: ["Salomão", "Davi", "Asafe", "Moisés"], ans: 1, diff: 1, ref: "Salmos", points: 10 },
+      // MÉDIAS (9-17) 20 pontos
+      { q: "Qual o nome do jardim onde Jesus orou antes da prisão?", opts: ["Éden", "Getsêmani", "Horto", "Olival"], ans: 1, diff: 2, ref: "Mt 26", points: 20 },
+      { q: "Quem foi o primeiro rei de Israel?", opts: ["Davi", "Salomão", "Saul", "Samuel"], ans: 2, diff: 2, ref: "1Sm 10", points: 20 },
+      { q: "Qual apóstolo negou Jesus três vezes?", opts: ["Judas", "Tomé", "Pedro", "João"], ans: 2, diff: 2, ref: "Lc 22", points: 20 },
+      { q: "O que Deus criou no quarto dia?", opts: ["Luz", "Sol, lua e estrelas", "Animais", "Homem"], ans: 1, diff: 2, ref: "Gn 1", points: 20 },
+      { q: "Quem foi levado ao céu num redemoinho?", opts: ["Enoque", "Elias", "Eliseu", "Moisés"], ans: 1, diff: 2, ref: "2Rs 2", points: 20 },
+      { q: "Qual o nome do gigante filisteu?", opts: ["Golias", "Og", "Anaque", "Nimrode"], ans: 0, diff: 2, ref: "1Sm 17", points: 20 },
+      { q: "Quem traiu Jesus por 30 moedas?", opts: ["Judas Iscariotes", "Judas Tadeu", "Simão", "Tomé"], ans: 0, diff: 2, ref: "Mt 26", points: 20 },
+      { q: "Quantos livros tem a Bíblia protestante?", opts: ["66", "73", "39", "27"], ans: 0, diff: 2, ref: "Cânon", points: 20 },
+      { q: "Quem foi a mãe de Samuel?", opts: ["Ana", "Rebeca", "Raquel", "Débora"], ans: 0, diff: 2, ref: "1Sm 1", points: 20 },
+      // DIFÍCEIS (18-24) 30 pontos
+      { q: "Qual era o nome do rei que teve um sonho com uma estátua de ouro, prata, bronze, ferro e barro?", opts: ["Faraó", "Nabucodonosor", "Dario", "Ciro"], ans: 1, diff: 3, ref: "Dn 2", points: 30 },
+      { q: "Quem foi o profeta que casou-se com uma prostituta por ordem de Deus?", opts: ["Oséias", "Isaías", "Jeremias", "Ezequiel"], ans: 0, diff: 3, ref: "Os 1", points: 30 },
+      { q: "Qual o nome do sumo sacerdote que rasgou as vestes no julgamento de Jesus?", opts: ["Anás", "Caifás", "Zacarias", "Eli"], ans: 1, diff: 3, ref: "Mt 26", points: 30 },
+      { q: "Em que cidade Paulo foi criado?", opts: ["Roma", "Tarso", "Jerusalém", "Damasco"], ans: 1, diff: 3, ref: "At 22", points: 30 },
+      { q: "Quem foi o rei que mandou serrar o profeta Isaías ao meio (tradição)?", opts: ["Manassés", "Ezequias", "Acabe", "Herodes"], ans: 0, diff: 3, ref: "Trad. Hebr.", points: 30 },
+      { q: "Qual o nome do monte onde Moisés recebeu os Dez Mandamentos?", opts: ["Sinai", "Horebe", "Nebo", "Carmelo"], ans: 0, diff: 3, ref: "Êx 19", points: 30 },
+      { q: "Quem foi o discípulo que duvidou da ressurreição até ver as mãos de Jesus?", opts: ["Pedro", "Tomé", "André", "Filipe"], ans: 1, diff: 3, ref: "Jo 20", points: 30 }
+    ];
+
+    // Embaralhar perguntas (para cada jogo)
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let lives = 3;
+    let record = localStorage.getItem('bibleQuizRecord') ? parseInt(localStorage.getItem('bibleQuizRecord')) : 0;
+    let timerInterval = null;
+    let timeLeft = 15;
+    let canAnswer = true;
+    let hintUsed = false;
+    let gameActive = true;
+    let questionStartTime = 0;
+
+    const container = document.getElementById('gameContainer');
+
+    // Versículos para tela inicial/final
+    const verses = [
+      "“Tudo posso naquele que me fortalece.” Filipenses 4:13",
+      "“O Senhor é o meu pastor; nada me faltará.” Salmos 23:1",
+      "“Escondi a tua palavra no meu coração.” Salmos 119:11",
+      "“Buscai primeiro o Reino de Deus.” Mateus 6:33",
+      "“Se Deus é por nós, quem será contra nós?” Romanos 8:31"
+    ];
+
+    // ---------- FUNÇÕES AUXILIARES ----------
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function updateRecord() {
+      if (score > record) {
+        record = score;
+        localStorage.setItem('bibleQuizRecord', record);
+      }
+    }
+
+    // Timer
+    function startTimer() {
+      clearTimer();
+      timeLeft = 15;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!gameActive || !canAnswer) return;
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          timeOut();
+        }
+      }, 1000);
+    }
+
+    function clearTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function timeOut() {
+      if (!canAnswer) return;
+      canAnswer = false;
+      clearTimer();
+      lives--;
+      updateLivesDisplay();
+      setFeedback(`⏳ Tempo esgotado! -1 vida. Resposta: ${currentQuestions[currentIndex].opts[currentQuestions[currentIndex].ans]}`, false);
+      revealCorrectAnswer();
+      disableAnswers();
+      document.getElementById('nextBtn').style.display = 'flex';
+      if (lives <= 0) {
+        gameOver();
+      }
+    }
+
+    function updateTimerDisplay() {
+      const timerSpan = document.getElementById('timerValue');
+      if (timerSpan) timerSpan.textContent = timeLeft;
+      if (timeLeft <= 5) {
+        timerSpan.style.color = '#ff7b7b';
+      } else {
+        timerSpan.style.color = '#f3d37c';
+      }
+    }
+
+    // UI Dinâmica
+    function renderStartScreen() {
+      const randomVerse = verses[Math.floor(Math.random() * verses.length)];
+      container.innerHTML = `
+        <div class="splash-screen">
+          <h1 style="font-size:2.5rem; margin-bottom:10px;">📖 QUIZ BÍBLICO</h1>
+          <div style="font-size:1.5rem;">✝️ SUPREMO ✝️</div>
+          <div class="verse-of-day">${randomVerse}</div>
+          <div style="margin: 30px 0;">
+            <div style="display:flex; justify-content:center; gap:20px;">
+              <span>🏆 Recorde: ${record}</span>
+              <span>❤️ Vidas: 3</span>
+            </div>
+          </div>
+          <button class="primary-btn" id="startGameBtn" style="width:100%;">COMEÇAR JORNADA</button>
+          <p style="margin-top:25px; opacity:0.8;">✨ 25 perguntas • 3 níveis ✨</p>
+        </div>
+      `;
+      document.getElementById('startGameBtn').addEventListener('click', startNewGame);
+    }
+
+    function startNewGame() {
+      // Reset
+      currentQuestions = shuffleArray([...QUESTIONS]);
+      currentIndex = 0;
+      score = 0;
+      lives = 3;
+      hintUsed = false;
+      gameActive = true;
+      renderGameQuestion();
+    }
+
+    function renderGameQuestion() {
+      if (!gameActive) return;
+      if (currentIndex >= currentQuestions.length) {
+        finishGame(true);
+        return;
+      }
+      const q = currentQuestions[currentIndex];
+      canAnswer = true;
+      hintUsed = false;
+      clearTimer();
+      
+      const progressPercent = ((currentIndex) / currentQuestions.length) * 100;
+      
+      let html = `
+        <div class="header-section">
+          <h1>📜 QUIZ</h1>
+          <div class="lives-box" id="livesBox">${'<span class="heart">❤️</span>'.repeat(lives)}</div>
+        </div>
+        <div class="progress-area">
+          <div class="progress-bar-container">
+            <div class="progress-fill" style="width:${progressPercent}%;"></div>
+          </div>
+          <div class="timer-display">⏳ <span id="timerValue">15</span>s</div>
+        </div>
+        <div class="question-box">
+          <div id="question">${q.q}</div>
+          <span class="difficulty-badge">${q.diff === 1 ? '🌿 Fácil' : (q.diff===2?'🍂 Médio':'🔥 Difícil')} • +${q.points} pts</span>
+        </div>
+        <div class="answers-grid" id="answersGrid"></div>
+        <div class="action-panel">
+          <button class="secondary-btn" id="hintBtn" ${hintUsed ? 'disabled' : ''}>💡 PISTA (-50)</button>
+          <button class="primary-btn" id="nextBtn" style="display:none;">PRÓXIMA ➡️</button>
+        </div>
+        <div class="score-area">
+          <span>🏅 Pontos: <span id="scoreValue">${score}</span></span>
+          <span id="recordDisplay">🏆 ${record}</span>
+        </div>
+        <div class="feedback-message" id="feedbackMsg"></div>
+      `;
+      
+      container.innerHTML = html;
+      
+      // Render answers
+      const grid = document.getElementById('answersGrid');
+      q.opts.forEach((opt, idx) => {
+        const card = document.createElement('div');
+        card.className = 'answer-card';
+        card.textContent = opt;
+        card.dataset.index = idx;
+        card.addEventListener('click', () => handleAnswerClick(idx, card));
+        grid.appendChild(card);
+      });
+      
+      document.getElementById('nextBtn').addEventListener('click', nextQuestionHandler);
+      document.getElementById('hintBtn').addEventListener('click', useHint);
+      
+      startTimer();
+      updateLivesDisplay();
+    }
+
+    function handleAnswerClick(idx, element) {
+      if (!canAnswer || !gameActive) return;
+      const q = currentQuestions[currentIndex];
+      const isCorrect = (idx === q.ans);
+      
+      canAnswer = false;
+      clearTimer();
+      
+      // Marcar visual
+      const allCards = document.querySelectorAll('.answer-card');
+      allCards.forEach((card, i) => {
+        card.classList.add('disabled-card');
+        if (i === q.ans) card.classList.add('correct-highlight');
+        else if (i === idx && !isCorrect) card.classList.add('wrong-highlight');
+      });
+      
+      if (isCorrect) {
+        score += q.points;
+        setFeedback(`✅ Correto! +${q.points} pontos (${q.ref})`, true);
+        document.getElementById('scoreValue').textContent = score;
+        updateRecord();
+      } else {
+        lives--;
+        setFeedback(`❌ Errado! Resposta: ${q.opts[q.ans]} (${q.ref})`, false);
+        updateLivesDisplay();
+        if (lives <= 0) {
+          gameOver();
+          return;
+        }
+      }
+      
+      document.getElementById('nextBtn').style.display = 'flex';
+      document.getElementById('hintBtn').disabled = true;
+    }
+
+    function revealCorrectAnswer() {
+      const allCards = document.querySelectorAll('.answer-card');
+      const q = currentQuestions[currentIndex];
+      allCards.forEach((card, i) => {
+        card.classList.add('disabled-card');
+        if (i === q.ans) card.classList.add('correct-highlight');
+      });
+    }
+
+    function disableAnswers() {
+      document.querySelectorAll('.answer-card').forEach(c => c.classList.add('disabled-card'));
+    }
+
+    function useHint() {
+      if (!canAnswer || hintUsed) return;
+      if (score < 50) {
+        setFeedback("⚠️ Você precisa de 50 pontos para uma pista!", false);
+        return;
+      }
+      score -= 50;
+      hintUsed = true;
+      document.getElementById('scoreValue').textContent = score;
+      document.getElementById('hintBtn').disabled = true;
+      
+      const q = currentQuestions[currentIndex];
+      const correctOpt = q.opts[q.ans];
+      setFeedback(`💡 Pista: a resposta tem ${correctOpt.length} letras. "${correctOpt.charAt(0)}..."`, true);
+    }
+
+    function nextQuestionHandler() {
+      if (!gameActive) return;
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
+        renderGameQuestion();
+      } else {
+        finishGame(true);
+      }
+    }
+
+    function setFeedback(msg, isGood) {
+      const fb = document.getElementById('feedbackMsg');
+      if (fb) {
+        fb.textContent = msg;
+        fb.style.color = isGood ? '#b9d8a1' : '#f7aBA0';
+      }
+    }
+
+    function updateLivesDisplay() {
+      const box = document.getElementById('livesBox');
+      if (box) box.innerHTML = '❤️'.repeat(lives);
+    }
+
+    function gameOver() {
+      gameActive = false;
+      clearTimer();
+      updateRecord();
+      container.innerHTML = `
+        <div class="splash-screen">
+          <h2 style="color:#e6b422;">💔 FIM DE JOGO</h2>
+          <div class="big-score">${score}</div>
+          <p style="margin:20px 0;">Suas vidas se esgotaram...</p>
+          <button class="primary-btn" id="restartBtn">JOGAR NOVAMENTE</button>
+          <button class="secondary-btn" id="menuBtn">MENU</button>
+        </div>
+      `;
+      document.getElementById('restartBtn').addEventListener('click', startNewGame);
+      document.getElementById('menuBtn').addEventListener('click', renderStartScreen);
+    }
+
+    function finishGame(victory = true) {
+      gameActive = false;
+      clearTimer();
+      updateRecord();
+      const congrats = victory ? "🎉 VITÓRIA! 🎉" : "Jornada concluída";
+      container.innerHTML = `
+        <div class="splash-screen">
+          <h1>${congrats}</h1>
+          <div class="big-score">${score}</div>
+          <p>de ${currentQuestions.length * 10} pontos possíveis</p>
+          <div style="margin:20px;">🏆 Recorde: ${record}</div>
+          <button class="primary-btn" id="restartFinal">NOVA PARTIDA</button>
+          <button class="secondary-btn" id="menuFinal">MENU</button>
+        </div>
+      `;
+      document.getElementById('restartFinal').addEventListener('click', startNewGame);
+      document.getElementById('menuFinal').addEventListener('click', renderStartScreen);
+    }
+
+    // Inicial
+    renderStartScreen();
+  })();
+</script>
+</body>
+</html>
